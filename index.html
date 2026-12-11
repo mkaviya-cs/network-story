@@ -9,12 +9,12 @@
 <style>
   /* ---------- 1. COLOURS (change these to restyle the whole page) ---------- */
   :root {
-    --bg: #ffffff;
-    --text: #1f2933;
-    --muted: #5f6c7b;
-    --accent: #1d5fd1;
-    --box: #eef3fb;
-    --line: #d5dde8;
+    --bg: white;
+    --text: black;
+    --muted: rgb(168, 164, 164);
+    --accent: rgb(3, 105, 146);
+    --box: beige;
+    --line: gray;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -73,10 +73,11 @@
   /* ---------- 4. IMAGES ---------- */
   figure { margin: 1.6em 0; }
   img {
-    max-width: 100%;   /* never wider than the screen */
-    height: auto;
+    width: 500px;   /* never wider than the screen */
+    height: 250px;
     border-radius: 8px;
     border: 1px solid var(--line);
+    border-color: silver;
   }
   figcaption { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top: 6px; }
 
@@ -118,17 +119,17 @@
 <h2>The 1940s: Isolated machines</h2>
 
 <p>In the <strong>1940s</strong>, <strong>Arthur</strong> worked in a massive computer room filled with humming, room-sized machines. These early computers were powerful calculators, yet completely isolated. Whenever Arthur needed to send results from his machine to his colleague <strong>Clara</strong> in another building, he had to punch the data onto stacks of paper cards, put them in a box, and physically walk them across the street.</p>
-
-<figure><img src="image3.jpg" alt="A stack of punched paper cards in front of an early computer"></figure>
-<figure><img src="image9.jpg" alt="Early modems from the 1970s and 1980s, including an internal modem card"><figcaption>Early modems: the beginning of online communication</figcaption></figure>
-
+<center>
+<figure><img src="images/image3.jpg" alt="A stack of punched paper cards in front of an early computer"></figure><figcaption>Punch cards: mannual transformation of data</figcaption>
+<figure><img src="images/image9.jpg" alt="Early modems from the 1970s and 1980s, including an internal modem card"><figcaption>Early modems: the beginning of online communication</figcaption></figure>
+</center>
 <h2>Connecting over telephone wires</h2>
 
 <p>Tired of walking in the rain, Arthur and Clara tried connecting their machines using existing <strong>telephone wires</strong>. Using an early <strong>modem</strong>, Arthur’s computer turned its digital pulses into audible beeps that traveled through the phone line, where Clara’s modem turned the sounds back into data.</p>
 
 <p>It was a strict <strong>one-to-one connection</strong>. While Arthur and Clara were connected, nobody else could use that wire, and if a squirrel chewed through the cable, the entire connection died instantly.</p>
 
-<figure><img src="image2.jpg" alt="Diagram: two computers connected one-to-one through modems and a telephone cable"></figure>
+<figure><img src="images/image2.jpg" alt="Diagram: two computers connected one-to-one through modems and a telephone cable"></figure>
 
 <p>Soon, two more coworkers wanted to join in. Arthur tried plugging 2 or 3 separate direct cables into his computer, one for each person, but hit a wall. Every cable required its own expensive <strong>hardware interface card</strong> inside the computer, and Arthur’s machine had to waste its computing power acting like a manual mailman copying data from one wire to another. Connecting just 10 computers directly to each other would require <strong>45 separate cables</strong> crisscrossing the room.</p>
 
@@ -147,7 +148,7 @@
 
 <p class="packets">[Elena’s Packet 1] -&gt; [Coworker A’s Packet] -&gt; [Coworker B’s Packet] -&gt; [Elena’s Packet 2]</p>
 
-<figure><img src="image6.jpg" alt="Diagram of packet switching on early ARPANET, with packets taking different routes between hosts"></figure>
+<figure><img src="images/image6.jpg" alt="Diagram of packet switching on early ARPANET, with packets taking different routes between hosts"></figure>
 
 <h2>ARPANET and the IMPs</h2>
 
@@ -155,7 +156,7 @@
 
 <p>Whenever Elena wanted to send a message to David across the country, her main computer didn’t touch the phone lines at all. It simply handed the data to its local IMP.</p>
 
-<figure><img src="image10.jpg" alt="An Interface Message Processor, a large cabinet with rows of switches and lights"></figure>
+<figure><img src="images/image10.jpg" alt="An Interface Message Processor, a large cabinet with rows of switches and lights"></figure>
 
 <p>There were no global IP addresses yet. Instead, each network used simple <strong>local coordinates</strong>, essentially a two-part number like <strong>IMP #4, Computer #2</strong>. It worked just like an internal office extension number: it only had meaning inside that single network.</p>
 
@@ -173,11 +174,11 @@
 
 <div class="note">“Hardware address” refers to a MAC address (Media Access Control address): a permanent serial number stamped onto a computer’s network card at the factory.</div>
 
-<figure><img src="image5.jpg" alt="Diagram explaining broadcasting: one sender sends a message to all receivers on a network"></figure>
+<figure><img src="images/image5.jpg" alt="Diagram explaining broadcasting: one sender sends a message to all receivers on a network"></figure>
 
 <p>With just three people, broadcasting worked effortlessly. But when fifty more desks were added to the same shared cable, everyone was shouting packets at the exact same time. Data crashed into each other, packets got lost in the noise, and the office network slowed to a crawl.</p>
 
-<figure><img src="image8.jpg" alt="Diagram of two cities, each with computers connected through IMPs and leased phone lines"></figure>
+<figure><img src="images/image8.jpg" alt="Diagram of two cities, each with computers connected through IMPs and leased phone lines"></figure>
 
 <h2>Why IMPs weren’t enough</h2>
 
@@ -233,7 +234,7 @@
 
 <p>If every address must be unique, someone has to keep track. That person was <strong>Jon Postel</strong> at the University of Southern California. When a university or company joined the network, they asked Postel, and he assigned them a block of numbers and wrote it in a public list. Informal, but it worked. This role grew into <strong>IANA</strong> (Internet Assigned Numbers Authority).</p>
 
-<figure><img src="image7.jpg" alt="Diagram of packet radio, ARPANET and satellite networks connected by gateways, with Jon Postel keeping the number list"></figure>
+<figure><img src="images/image7.jpg" alt="Diagram of packet radio, ARPANET and satellite networks connected by gateways, with Jon Postel keeping the number list"></figure>
 
 <p><em>IANA</em> is a record keeper, not a network or an internet police force. It doesn’t run the internet’s cables or routers, and it doesn’t control what you can do online. Its job is coordination: making sure the numbers and names everyone depends on stay unique and consistent worldwide.</p>
 
@@ -281,7 +282,7 @@
 
 <p><strong>Second, it let routers combine routes.</strong> This is the part that fixed the routing table problem, shown below. Here is that idea as a picture: an ISP owns four neighboring networks.</p>
 
-<figure><img src="image4.jpg" alt="Diagram: an ISP router owning 192.24.0.0/22 and four customer networks, A to D"></figure>
+<figure><img src="images/image4.jpg" alt="Diagram: an ISP router owning 192.24.0.0/22 and four customer networks, A to D"></figure>
 
 <p>The ISP owns one block, <strong>192.24.0.0/22</strong>, which covers every address from 192.24.0.0 to 192.24.3.255. It carves that block into four /24 networks and gives one to each customer.</p>
 
@@ -317,7 +318,7 @@
   <li><strong>Allocate in aggregatable blocks.</strong> ISPs receive large contiguous blocks and give out pieces of them, so the outside world sees one route per ISP rather than one per customer.</li>
 </ul>
 
-<figure><img src="image1.jpg" alt="Diagram comparing address sizes: early IP, Class A, B and C, and CIDR with flexible network and host parts"></figure>
+<figure><img src="images/image1.jpg" alt="Diagram comparing address sizes: early IP, Class A, B and C, and CIDR with flexible network and host parts"></figure>
 
 <h2>The result</h2>
 
